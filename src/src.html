@@ -401,7 +401,7 @@ footer .wrap{position:relative}
     </div>
     <div class="menu-foot">
       <span><span class="tag fav">Guest favourite</span> most mentioned in reviews</span>
-      <span><span class="tag">V</span> vegetarian</span>
+      <span><span class="tag">Vegetarian</span></span>
       <span><span class="tag vegan">Vegan</span> plant-based</span>
       <span>Allergies or swaps? Tell your server, the kitchen is happy to help.</span>
       <a href="https://www.ubereats.com/ca/store/motto-breakfast-&amp;-brunch/2pEw_GOYU5atxrU9nsKbUA" target="_blank" rel="noopener">Order delivery on Uber Eats ↗</a>
@@ -648,7 +648,7 @@ function show(id,hl){
     if(g.h)h+='<h3 class="sub-h">'+esc(g.h)+"</h3>";if(g.n)h+='<p class="cat-note">'+esc(g.n)+"</p>";
     h+='<ul class="items">';
     rows.forEach(function(it){shown++;
-      var tags="";if(it[3].indexOf("F")>=0)tags+='<span class="tag fav">Guest favourite</span>';if(it[3].indexOf("G")>=0)tags+='<span class="tag vegan" title="Vegan">Vegan</span>';else if(it[3].indexOf("V")>=0&&c.id!=="drinks")tags+='<span class="tag" title="Vegetarian">V</span>';
+      var tags="";if(it[3].indexOf("F")>=0)tags+='<span class="tag fav">Guest favourite</span>';if(it[3].indexOf("G")>=0)tags+='<span class="tag vegan" title="Vegan">Vegan</span>';else if(it[3].indexOf("V")>=0&&c.id!=="drinks")tags+='<span class="tag" title="Vegetarian">Vegetarian</span>';
       h+='<li class="item'+(hl===it[0]?" hl":"")+'"><h4>'+esc(it[0])+" "+tags+'</h4><span class="price">'+it[2]+"</span>"+(it[1]?"<p>"+esc(it[1])+"</p>":"")+"</li>";
     });
     h+="</ul>";
