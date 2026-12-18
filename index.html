@@ -598,8 +598,10 @@ var MENU=[
   ["Chocolate Pancakes","Chocolate sauce, mascarpone cream, fresh strawberries","17","V"],
   ["Berry Pancakes","Maple and mixed berry sauce, mascarpone cream","17","V"],
   ["French Toast","Brioche, maple and mixed berry sauce, mascarpone cream, powdered sugar","18","V"]]}]},
- {id:"sandwiches",name:"Soup & Sandwiches",icon:"sandwiches",img:"c-sandwiches",cap:"Smoked Turkey sandwich",note:"",groups:[{items:[
-  ["Lentil Soup","Traditional Turkish red lentil soup, served with homemade crispy croutons and a fresh lemon wedge.","9.90",""],
+ {id:"soup",name:"Soup",icon:"soup",note:"",groups:[{items:[
+  ["Lentil Soup","Red lentil soup served with crispy homemade croutons and a fresh lemon wedge. Suitable for vegans and vegetarians.","9.90","VG"]
+ ]}]},
+ {id:"sandwiches",name:"Sandwiches",icon:"sandwiches",img:"c-sandwiches",cap:"Smoked Turkey sandwich",note:"",groups:[{items:[
   ["Salmon Burrata Croissant","Smoked salmon, dill, red onion, arugula, crispy capers, burrata","18",""],
   ["Montreal Smoked Beef","Crispy beef bacon crumbs, Havarti, mustard, mayo, honey, pickle, red onion","18",""],
   ["Smoked Turkey","Muhammara, pesto, soy sauce, romaine, red onion","17",""],
@@ -625,11 +627,12 @@ var MENU=[
   {h:"Health Boosters",items:[["Turmeric Shot","","4",""],["Ginger Shot","","4",""]]}],foot:"Flavour shots: vanilla, caramel, hazelnut, pumpkin spice, maple, lavender, strawberry, pistachio, smoked marshmallow."}
 ];
 /* Drinks are all vegetarian */
-MENU[5].groups.forEach(function(g){g.items.forEach(function(it){if(it[3].indexOf("V")<0)it[3]+="V";});});
+MENU.find(function(c){return c.id==="drinks"}).groups.forEach(function(g){g.items.forEach(function(it){if(it[3].indexOf("V")<0)it[3]+="V";});});
 
 var tabsEl=document.getElementById("tabs"),listEl=document.getElementById("catList"),catImg=document.getElementById("catImg"),catCap=document.getElementById("catCap"),veg=document.getElementById("vegOnly");
 var current="breakfast",highlight=null;
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+ICON.line.soup='<svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15h26Q27 25 16 26Q5 25 3 15ZM10 27h12M10 11c3-3-3-4 0-7M16 11c3-3-3-4 0-8M22 11c3-3-3-4 0-7"/></g></svg>';
 MENU.forEach(function(c){
   var b=document.createElement("button");b.type="button";b.className="tab";b.setAttribute("role","tab");b.id="tab-"+c.id;b.dataset.id=c.id;
   b.innerHTML=ICON.line[c.icon]+"<span>"+c.name+"</span>";
@@ -640,7 +643,9 @@ function show(id,hl){
   current=id;highlight=hl||null;
   var c=MENU.filter(function(x){return x.id===id})[0];
   [].forEach.call(tabsEl.children,function(b){var on=b.dataset.id===id;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1;if(on&&b.scrollIntoView&&hl)b.scrollIntoView({block:"nearest",inline:"center"});});
-  catImg.src=IMG[c.img];catImg.alt=c.cap;catCap.textContent=c.cap;
+  catImg.parentElement.hidden=!c.img;
+  listEl.style.gridColumn=c.img?"":"1 / -1";
+  if(c.img){catImg.src=IMG[c.img];catImg.alt=c.cap;catCap.textContent=c.cap;}
   var h="";if(c.note)h+='<p class="cat-note">'+esc(c.note)+"</p>";
   var shown=0;
   c.groups.forEach(function(g){
