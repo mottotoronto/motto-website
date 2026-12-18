@@ -147,7 +147,7 @@ section{position:relative}
 .item p{grid-column:1/2;color:var(--muted);font-size:.98rem;line-height:1.45}
 .price{font-weight:600;font-variant-numeric:tabular-nums;color:var(--deep);font-size:1.05rem}
 .tag{font-size:.72rem;font-weight:700;letter-spacing:.04em;padding:3px 8px;border-radius:99px;background:var(--mist);color:var(--sage6)}
-.tag.vegan{background:#DDE6D3;color:#3F4A41}
+.tag.vegan,.tag.vegetarian{background:#DDE6D3;color:#3F4A41}
 .tag.fav{background:#F3E6D6;color:#7D5A36}
 .menu-foot{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin-top:28px;color:var(--muted);font-size:.95rem}
 .menu-foot a{color:var(--deep);font-weight:600}
@@ -401,7 +401,7 @@ footer .wrap{position:relative}
     </div>
     <div class="menu-foot">
       <span><span class="tag fav">Guest favourite</span> most mentioned in reviews</span>
-      <span><span class="tag">Vegetarian</span></span>
+      <span><span class="tag vegetarian">Vegetarian</span></span>
       <span><span class="tag vegan">Vegan</span> plant-based</span>
       <span>Allergies or swaps? Tell your server, the kitchen is happy to help.</span>
       <a href="https://www.ubereats.com/ca/store/motto-breakfast-&amp;-brunch/2pEw_GOYU5atxrU9nsKbUA" target="_blank" rel="noopener">Order delivery on Uber Eats ↗</a>
@@ -655,7 +655,7 @@ function show(id,hl){
     if(g.h)h+='<h3 class="sub-h">'+esc(g.h)+"</h3>";if(g.n)h+='<p class="cat-note">'+esc(g.n)+"</p>";
     h+='<ul class="items">';
     rows.forEach(function(it){shown++;
-      var tags="";if(it[3].indexOf("F")>=0)tags+='<span class="tag fav">Guest favourite</span>';if(it[3].indexOf("G")>=0)tags+='<span class="tag vegan" title="Vegan">Vegan</span>';else if(it[3].indexOf("V")>=0&&c.id!=="drinks")tags+='<span class="tag" title="Vegetarian">Vegetarian</span>';
+      var tags="";if(it[3].indexOf("F")>=0)tags+='<span class="tag fav">Guest favourite</span>';if(it[3].indexOf("G")>=0)tags+='<span class="tag vegan" title="Vegan">Vegan</span>';else if(it[3].indexOf("V")>=0&&c.id!=="drinks")tags+='<span class="tag vegetarian" title="Vegetarian">Vegetarian</span>';
       h+='<li class="item'+(hl===it[0]?" hl":"")+'"><h4>'+esc(it[0])+" "+tags+'</h4><span class="price">'+it[2]+"</span>"+(it[1]?"<p>"+esc(it[1])+"</p>":"")+"</li>";
     });
     h+="</ul>";
