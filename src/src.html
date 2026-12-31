@@ -230,6 +230,9 @@ section{position:relative}
 .hours{width:100%;border-collapse:collapse;margin:26px 0}
 .hours td{padding:10px 0;border-bottom:1px solid var(--line)}
 .hours td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+[data-new-year-hours][hidden]{display:none!important}
+.hours tr[data-new-year-hours] td{font-weight:600;color:var(--deep)}
+.hero .facts .holiday-hours{flex-basis:100%;font-weight:600}
 .open-status{display:flex;align-items:center;gap:8px;margin:22px 0 -10px;font-weight:500;color:var(--deep)}
 .addr{font-size:1.15rem;font-weight:600;color:var(--deep)}
 .visit-ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
@@ -317,6 +320,7 @@ footer .wrap{position:relative}
 "address":{"@type":"PostalAddress","streetAddress":"764 Queen St W","addressLocality":"Toronto","addressRegion":"ON","postalCode":"M6J 1E9","addressCountry":"CA"},
 "geo":{"@type":"GeoCoordinates","latitude":43.6460288,"longitude":-79.410546},
 "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Sunday"],"opens":"08:30","closes":"17:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Friday","Saturday"],"opens":"08:30","closes":"18:00"}],
+"specialOpeningHoursSpecification":[{"@type":"OpeningHoursSpecification","validFrom":"2026-12-31","validThrough":"2026-12-31","opens":"08:30","closes":"17:00"},{"@type":"OpeningHoursSpecification","validFrom":"2027-01-01","validThrough":"2027-01-01","opens":"09:30","closes":"17:00"}],
 "aggregateRating":{"@type":"AggregateRating","ratingValue":"4.8","reviewCount":"220"},
 "sameAs":["https://www.instagram.com/mottotoronto/"]}
 </script>
@@ -358,6 +362,7 @@ footer .wrap{position:relative}
     </div>
     <div class="facts">
       <span><i class="dot" id="heroDot"></i><span id="heroOpen">Open daily 8:30 to 5:30</span></span>
+      <span class="holiday-hours" data-new-year-hours hidden>Holiday hours: Dec 31 · 8:30 am–5 pm &nbsp;|&nbsp; Jan 1 · 9:30 am–5 pm</span>
       <span><span class="stars" aria-hidden="true">★★★★★</span> 4.8 from 220 Google reviews</span>
       <span>764 Queen St W, by Trinity Bellwoods</span>
     </div>
@@ -511,7 +516,7 @@ footer .wrap{position:relative}
       <p class="book-lead">Give us a call or send an email, and we'll save you a table.</p>
       <a class="btn btn-primary" href="tel:+14163687429">Call 416-368-7429</a>
       <a class="btn btn-line" href="mailto:mottotoronto@gmail.com?subject=Table%20booking">Email mottotoronto@gmail.com</a>
-      <p class="alt">Open daily 8:30 to 5:30, Fridays and Saturdays until 6.</p>
+      <p class="alt"><span data-new-year-hours hidden>Holiday hours: Dec 31, 8:30 am–5 pm; Jan 1, 9:30 am–5 pm.<br></span>Regular hours: 8:30 am–5:30 pm, Fridays and Saturdays until 6 pm.</p>
     </div>
   </div>
 </section>
@@ -523,6 +528,8 @@ footer .wrap{position:relative}
       <h2 id="visit-h">Come by. We open at 8:30.</h2>
       <p class="open-status"><i class="dot" id="visitDot"></i><span id="visitOpen">Open every day from 8:30 am</span></p>
       <table class="hours" id="hours" aria-label="Opening hours">
+        <tr data-new-year-hours hidden><td>Dec 31 · New Year's Eve</td><td>8:30 am – 5:00 pm</td></tr>
+        <tr data-new-year-hours hidden><td>Jan 1 · New Year's Day</td><td>9:30 am – 5:00 pm</td></tr>
         <tr><td>Sunday to Thursday</td><td>8:30 am – 5:30 pm</td></tr>
         <tr><td>Friday &amp; Saturday</td><td>8:30 am – 6:00 pm</td></tr>
       </table>
@@ -550,7 +557,7 @@ footer .wrap{position:relative}
     </div>
     <div class="f-cols">
       <div><h4>Find us</h4><p>764 Queen St W<br>Toronto ON M6J 1E9<br><a href="tel:+14163687429">416-368-7429</a><br><a href="mailto:mottotoronto@gmail.com">mottotoronto@gmail.com</a></p></div>
-      <div><h4>Hours</h4><p>Every day from 8:30<br>Sunday to Thursday until 5:30<br>Friday and Saturday until 6</p></div>
+      <div><h4>Hours</h4><p><span data-new-year-hours hidden>Dec 31: 8:30 am–5 pm<br>Jan 1: 9:30 am–5 pm<br></span>Regular hours: every day from 8:30<br>Sunday to Thursday until 5:30<br>Friday and Saturday until 6</p></div>
       <div><h4>Follow</h4><p><a href="https://www.instagram.com/mottotoronto/" target="_blank" rel="noopener">Instagram @mottotoronto</a><br><a href="https://www.ubereats.com/ca/store/motto-breakfast-&amp;-brunch/2pEw_GOYU5atxrU9nsKbUA" target="_blank" rel="noopener">Order on Uber Eats</a><br>#whatsyourmottotoday</p></div>
     </div>
     <p class="f-small">© 2026 Motto. Prototype for review. Photos by Fareen Karim for blogTO, @mottotoronto and Google Maps guests (permission needed before launch). Menu and prices from Motto's printed menu, October 2026.</p>
@@ -707,14 +714,29 @@ function torontoNow(){
   var wd={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[o.weekday];
   return {d:wd,min:(+o.hour%24)*60+(+o.minute),y:+o.year,m:+o.month,day:+o.day};
 }
-function closeMin(d){return (d===5||d===6)?18*60:17*60+30}
-function fmt(m){var h=Math.floor(m/60),mm=m%60;var h12=h>12?h-12:h;return h12+":"+(mm<10?"0":"")+mm}
-var now=torontoNow();
-var open=now.min>=510&&now.min<closeMin(now.d);
-document.getElementById("heroOpen").textContent=open?("Open now until "+fmt(closeMin(now.d))):(now.min<510?"Opens today at 8:30":"Closed now, opens tomorrow at 8:30");
-if(!open)document.getElementById("heroDot").classList.add("closed");
-document.getElementById("visitOpen").textContent=document.getElementById("heroOpen").textContent;
-if(!open)document.getElementById("visitDot").classList.add("closed");
+function isNewYearsEve(t){return t.y===2026&&t.m===12&&t.day===31}
+function isNewYearsDay(t){return t.y===2027&&t.m===1&&t.day===1}
+function openingMin(t){return isNewYearsDay(t)?570:510}
+function closeMin(t){return isNewYearsEve(t)||isNewYearsDay(t)?1020:((t.d===5||t.d===6)?1080:1050)}
+function nextDay(t){
+  var d=new Date(Date.UTC(t.y,t.m-1,t.day+1));
+  return {d:d.getUTCDay(),y:d.getUTCFullYear(),m:d.getUTCMonth()+1,day:d.getUTCDate()};
+}
+function fmt(m){var h=Math.floor(m/60),mm=m%60;return (h%12||12)+":"+(mm<10?"0":"")+mm+(h<12?" am":" pm")}
+function refreshHours(){
+  var now=torontoNow(), start=openingMin(now), end=closeMin(now);
+  var open=now.min>=start&&now.min<end;
+  var status=open?("Open now until "+fmt(end)):(now.min<start?("Opens today at "+fmt(start)):("Closed now, opens tomorrow at "+fmt(openingMin(nextDay(now)))));
+  document.getElementById("heroOpen").textContent=status;
+  document.getElementById("visitOpen").textContent=status;
+  document.getElementById("heroDot").classList.toggle("closed",!open);
+  document.getElementById("visitDot").classList.toggle("closed",!open);
+  document.getElementById("visit-h").textContent="Come by. We open at "+fmt(start)+".";
+  var holiday=isNewYearsEve(now)||isNewYearsDay(now);
+  document.querySelectorAll("[data-new-year-hours]").forEach(function(el){el.hidden=!holiday});
+}
+refreshHours();
+setInterval(refreshHours,60000);
 
 /* ---------- Reviews arrows ---------- */
 var q=document.getElementById("quotes");
